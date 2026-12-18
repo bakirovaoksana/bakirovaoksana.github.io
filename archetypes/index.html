@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Сказочные архетипы — опросник | Оксана Бакирова</title>
+<meta name="description" content="Психологический самоопросник «Сказочные архетипы»: 9 сказочных сценариев и шкала внимательности. 100 утверждений, результат сразу на экране.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="app">
+  <a class="site-back" href="../index.html">← На главную</a>
+
+
+  <!-- ================= Экран 1: приветствие ================= -->
+  <section id="screen-welcome" class="screen" aria-labelledby="welcome-title">
+    <div class="welcome">
+      <p class="eyebrow">Психологический опросник</p>
+      <h1 id="welcome-title">Сказочные архетипы</h1>
+      <p class="lead">Девять сказочных сценариев, которые незаметно влияют на то, как вы строите отношения, справляетесь с трудностями и проявляете себя. Опросник поможет увидеть, какие из них звучат в вас сильнее всего.</p>
+
+      <ul class="meta" aria-label="Параметры опросника">
+        <li>100 утверждений</li>
+        <li>≈ 15 минут</li>
+        <li>9 архетипов</li>
+        <li>шкала внимательности</li>
+      </ul>
+
+      <div class="note">
+        <p class="note-title">Как отвечать</p>
+        <p>Оценивайте, насколько утверждение описывает вас в последние месяцы. Отвечайте быстро и опирайтесь на первое ощущение — здесь нет правильных или неправильных ответов.</p>
+        <p class="note-small">Все 100 утверждений обязательны. Ответы сохраняются только в вашем браузере и никуда не отправляются.</p>
+      </div>
+
+      <fieldset class="mode-field" id="mode-field">
+        <legend class="field-label">Формат прохождения</legend>
+        <div class="modes">
+          <label class="mode is-active">
+            <input type="radio" name="mode" value="10" checked>
+            <span class="mode-title">По 10 вопросов</span>
+            <span class="mode-desc">Страницами — удобно видеть общую картину</span>
+          </label>
+          <label class="mode">
+            <input type="radio" name="mode" value="1">
+            <span class="mode-title">По одному вопросу</span>
+            <span class="mode-desc">Максимальная концентрация на каждом пункте</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="resume" id="resume-block" hidden>
+        <div>
+          <strong>Незавершённое прохождение</strong>
+          <p id="resume-text">Отвечено 0 из 100 утверждений</p>
+        </div>
+        <div class="resume-actions">
+          <button class="btn btn-primary btn-sm" id="btn-resume" type="button">Продолжить</button>
+          <button class="text-btn" id="btn-reset" type="button">Начать заново</button>
+        </div>
+      </div>
+
+      <div class="start-row" id="start-row">
+        <button class="btn btn-primary" id="btn-start" type="button">
+          Начать тест
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <span class="start-hint">Можно прервать и продолжить позже</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Экран 2: опросник ================= -->
+  <section id="screen-quiz" class="screen" aria-label="Опросник" hidden>
+    <div class="quiz-top">
+      <div class="quiz-meta">
+        <span id="quiz-pos">Вопросы 1–10 из 100</span>
+        <span id="quiz-count">Отвечено 0 из 100</span>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-label="Прогресс прохождения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <p id="page-live" class="sr-only" aria-live="polite"></p>
+
+    <div id="questions" class="questions"></div>
+
+    <p class="form-error" id="form-error" role="alert" hidden></p>
+
+    <nav class="quiz-nav" aria-label="Навигация по опроснику">
+      <button class="btn btn-ghost" id="btn-back" type="button">Назад</button>
+      <span class="nav-hint" id="nav-hint"></span>
+      <button class="btn btn-primary" id="btn-next" type="button">Далее</button>
+    </nav>
+  </section>
+
+  <!-- ================= Экран 3: результаты ================= -->
+  <section id="screen-results" class="screen" aria-labelledby="results-title" hidden>
+    <header class="results-head">
+      <p class="eyebrow">Результаты</p>
+      <h1 id="results-title">Ваши результаты</h1>
+      <div class="badge-row">
+        <span class="badge" id="validity-badge"></span>
+        <span class="date" id="results-date"></span>
+      </div>
+      <p class="lead" id="results-lead"></p>
+    </header>
+
+    <div class="warning" id="warning" role="status" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+      <div>
+        <strong>Возможно, опросник пройден невнимательно</strong>
+        <span id="warning-text"></span>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="top-title">
+      <div class="section-head">
+        <h2 class="section-title" id="top-title">Ведущие архетипы</h2>
+      </div>
+      <div class="top-cards" id="top-cards"></div>
+    </section>
+
+    <section class="section" aria-labelledby="chart-title">
+      <div class="section-head">
+        <h2 class="section-title" id="chart-title">Профиль архетипов</h2>
+        <span class="section-hint">от 10 до 50 баллов</span>
+      </div>
+      <div class="chart" id="chart"></div>
+    </section>
+
+    <section class="section" aria-labelledby="details-title">
+      <div class="section-head">
+        <h2 class="section-title" id="details-title">Подробно по каждому архетипу</h2>
+        <span class="section-hint">нажмите, чтобы раскрыть</span>
+      </div>
+      <div class="details-list" id="details"></div>
+    </section>
+
+    <section class="attention" aria-labelledby="attention-title">
+      <div class="attention-main">
+        <h2 id="attention-title">Шкала внимательности</h2>
+        <p id="attention-text"></p>
+      </div>
+      <span class="badge" id="attention-badge"></span>
+    </section>
+
+    <div class="results-actions">
+      <button class="btn btn-primary" id="btn-retake" type="button">Пройти заново</button>
+      <button class="btn btn-ghost" id="btn-print" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+        Сохранить в PDF
+      </button>
+    </div>
+    <p class="disclaimer">Результат — не диагноз и не медицинское заключение, а приглашение к самонаблюдению. Если какой-то сценарий откликается сильнее обычного и мешает жить, обсудите это со специалистом.</p>
+  </section>
+
+  <footer class="site-footer">
+    <p>«Сказочные архетипы» — инструмент самонаблюдения. Не является медицинской или психиатрической диагностикой.</p>
+  </footer>
+</main>
+
+<script src="game.js"></script>
+</body>
+</html>
